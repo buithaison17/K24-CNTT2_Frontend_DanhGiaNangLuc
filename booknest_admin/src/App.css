@@ -1,6 +1,115 @@
 /* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2937;
+    margin: 0;
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    color: #1f2937;
+}
+
+.home-title {
+    padding: 20px 15px;
+    background-color: red;
+    color: white;
+}
+
+main {
+    padding: 10px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-button {
+    background-color: red;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+}
+
+.product-page {
+    padding: 0px 50px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+th,
+td {
+    border-bottom: 1px solid rgb(211, 211, 211);
+    padding: 15px 8px;
+}
+
+td div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    padding: 5px 8px;
+    border-radius: 8px;
+}
+
+.btn-edit {
+    background-color: white;
+    border: 1px solid rgb(201, 201, 201);
+}
+.btn-delete {
+    background: white;
+    border: 1px solid rgb(255, 112, 112);
+    color: rgb(230, 0, 0);
+}
+
+.status {
+    padding: 5px 10px;
+    width: fit-content;
+    border-radius: 15px;
+    font-size: small;
+}
+
+.active {
+    background-color: rgb(132, 228, 132);
+    color: green;
+}
+
+.inactive {
+    background-color: rgb(211, 211, 211);
+    color: rgb(94, 94, 94);
+}
+
+.out-stock {
+    color: red;
+}
+
+@media (max-width: 768px) {
+    table {
+        display: none;
+    }
+
+    .product-page {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .product-card {
+        padding: 10px 15px;
+        border: 1px solid black;
+    }
+}
+
+@media (max-width: 375px) {
+    body {
+        overflow-x: hidden;
+    }
 }
