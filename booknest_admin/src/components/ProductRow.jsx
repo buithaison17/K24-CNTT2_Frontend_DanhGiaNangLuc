@@ -1,14 +1,9 @@
-import { useNavigate } from "react-router-dom";
-
-const ProductRow = ({ product, categoriesMap = {}, onDelete }) => {
-    const navigate = useNavigate();
-    const categoryName = categoriesMap[product.category] || product.category;
-
+const ProductRow = ({ product }) => {
     return (
-        <tr data-testid="product-row">
+        <tr>
             <td>{product.name}</td>
             <td>{product.sku}</td>
-            <td>{categoryName}</td>
+            <td>{product.category}</td>
             <td>{product.price.toLocaleString("vi-VN")} đ</td>
             <td>
                 {product.stock !== 0 ? (
@@ -19,33 +14,15 @@ const ProductRow = ({ product, categoriesMap = {}, onDelete }) => {
             </td>
             <td>
                 {product.status === "active" ? (
-                    <div data-testid="product-status" className="status active">
-                        Đang phát hành
-                    </div>
+                    <div className="status active">Đang phát hành</div>
                 ) : (
-                    <div data-testid="product-status" className="status inactive">
-                        Ngừng phát hành
-                    </div>
+                    <div className="status inactive">Ngừng phát hành</div>
                 )}
             </td>
             <td>
-                <div className="action">
-                    <button
-                        type="button"
-                        onClick={() => navigate(`/products/${product.id}/edit`)}
-                        className="btn btn-edit"
-                        data-testid="edit-button"
-                    >
-                        Sửa
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => onDelete?.(product)}
-                        className="btn btn-delete"
-                        data-testid="delete-button"
-                    >
-                        Xoá
-                    </button>
+                <div>
+                    <button className="btn btn-edit">Sửa</button>
+                    <button className="btn btn-delete">Xóa</button>
                 </div>
             </td>
         </tr>
