@@ -91,20 +91,36 @@ td div {
     color: red;
 }
 
+.product-page-responsive {
+    display: none;
+}
+
 @media (max-width: 768px) {
     table {
         display: none;
     }
 
-    .product-page {
+    .product-page-responsive {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 15px;
     }
 
     .product-card {
         padding: 10px 15px;
         border: 1px solid black;
+        border-radius: 10px;
+    }
+
+    .product-card-item {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .action {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
     }
 }
 

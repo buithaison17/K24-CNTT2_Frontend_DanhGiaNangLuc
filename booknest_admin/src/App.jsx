@@ -2,12 +2,17 @@
 
 import { Route, Routes } from "react-router-dom";
 import HomePage from "./pages/HomePage";
+import AddProduct from "./pages/AddProduct";
 
 // Xoá đoạn return bên dưới khi bắt đầu làm bài.
 export default function App() {
     return (
         <Routes>
             <Route path="/products" element={<HomePage></HomePage>}></Route>
+            <Route
+                path="/products/new"
+                element={<AddProduct></AddProduct>}
+            ></Route>
         </Routes>
     );
 }

@@ -17,18 +17,50 @@ const ProductTable = ({ products }) => {
                 </thead>
                 <tbody>
                     {products.map((product) => (
-                        <ProductRow product={product}></ProductRow>
+                        <ProductRow
+                            key={product.id}
+                            product={product}
+                        ></ProductRow>
                     ))}
                 </tbody>
             </table>
-            {products.map((product) => (
-                <div className="product-card">
-                    <div className="product-card-item">
-                        <div>Tên</div>
-                        <div>{product.name}</div>
+            <div className="product-page-responsive">
+                {products.map((product) => (
+                    <div key={product.id} className="product-card">
+                        <div className="product-card-item">
+                            <div>Tên</div>
+                            <div>{product.name}</div>
+                        </div>
+                        <div className="product-card-item">
+                            <div>SKU</div>
+                            <div>{product.sku}</div>
+                        </div>
+                        <div className="product-card-item">
+                            <div>Danh mục</div>
+                            <div>{product.category}</div>
+                        </div>
+                        <div className="product-card-item">
+                            <div>Giá</div>
+                            <div>{product.price}</div>
+                        </div>
+                        <div className="product-card-item">
+                            <div>Tồn kho</div>
+                            <div>{product.stock}</div>
+                        </div>
+                        <div className="product-card-item">
+                            <div>Trạng thái</div>
+                            <div>{product.status}</div>
+                        </div>
+                        <div className="product-card-item">
+                            <div>Thao tác</div>
+                            <div className="action">
+                                <button className="btn btn-edit">Sửa</button>
+                                <button className="btn btn-delete">Xóa</button>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            ))}
+                ))}
+            </div>
         </div>
     );
 };
