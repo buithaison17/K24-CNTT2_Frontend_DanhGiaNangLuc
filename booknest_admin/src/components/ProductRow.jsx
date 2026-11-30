@@ -1,6 +1,10 @@
-const ProductRow = ({ product }) => {
+import { useNavigate } from "react-router-dom";
+
+const ProductRow = ({ product, onDelete }) => {
+    const navigate = useNavigate();
+
     return (
-        <tr>
+        <tr data-testid="product-row">
             <td>{product.name}</td>
             <td>{product.sku}</td>
             <td>{product.category}</td>
@@ -14,15 +18,32 @@ const ProductRow = ({ product }) => {
             </td>
             <td>
                 {product.status === "active" ? (
-                    <div className="status active">Đang phát hành</div>
+                    <div data-testid="product-status" className="status active">
+                        Đang phát hành
+                    </div>
                 ) : (
-                    <div className="status inactive">Ngừng phát hành</div>
+                    <div data-testid="product-status" className="status inactive">
+                        Ngừng phát hành
+                    </div>
                 )}
             </td>
             <td>
-                <div>
-                    <button className="btn btn-edit">Sửa</button>
-                    <button className="btn btn-delete">Xóa</button>
+                <div className="action">
+                    <button
+                        type="button"
+                        onClick={() => navigate(`/products/${product.id}/edit`)}
+                        className="btn btn-edit"
+                    >
+                        Sửa
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => onDelete?.(product)}
+                        className="btn btn-delete"
+                        data-testid="delete-button"
+                    >
+                        Xoá
+                    </button>
                 </div>
             </td>
         </tr>

@@ -1,4 +1,7 @@
-/* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     font-family:
@@ -8,31 +11,90 @@ body {
         Roboto,
         sans-serif;
     color: #1f2937;
+    background-color: #f9fafb;
+}
+
+.app-shell {
+    min-height: 100vh;
 }
 
 .home-title {
-    padding: 20px 15px;
-    background-color: red;
-    color: white;
+    padding: 16px 32px;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
 }
 
-main {
-    padding: 10px 50px;
+.brand-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 32px;
+}
+
+.page-toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.page-toolbar h1 {
+    margin: 0;
+    font-size: 1.5rem;
 }
 
 .add-button {
-    background-color: red;
-    color: white;
-    padding: 10px 15px;
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 10px 16px;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background-color: #b91c1c;
+}
+
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+}
+
+.filter-select {
+    min-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
 }
 
 .product-page {
-    padding: 0px 50px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 table {
@@ -41,54 +103,266 @@ table {
     text-align: left;
 }
 
-th,
-td {
-    border-bottom: 1px solid rgb(211, 211, 211);
-    padding: 15px 8px;
+th {
+    background-color: #f3f4f6;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #4b5563;
 }
 
-td div {
+th,
+td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 14px 12px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.action {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .btn {
     border: none;
     outline: none;
-    padding: 5px 8px;
-    border-radius: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .btn-edit {
-    background-color: white;
-    border: 1px solid rgb(201, 201, 201);
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #374151;
 }
+
+.btn-edit:hover {
+    background-color: #f3f4f6;
+}
+
 .btn-delete {
-    background: white;
-    border: 1px solid rgb(255, 112, 112);
-    color: rgb(230, 0, 0);
+    background-color: #ffffff;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+}
+
+.btn-delete:hover {
+    background-color: #fef2f2;
 }
 
 .status {
-    padding: 5px 10px;
+    display: inline-block;
+    padding: 4px 10px;
     width: fit-content;
-    border-radius: 15px;
-    font-size: small;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
 .active {
-    background-color: rgb(132, 228, 132);
-    color: green;
+    background-color: #dcfce7;
+    color: #166534;
 }
 
 .inactive {
-    background-color: rgb(211, 211, 211);
-    color: rgb(94, 94, 94);
+    background-color: #e5e7eb;
+    color: #4b5563;
 }
 
 .out-stock {
-    color: red;
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.state-box {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 32px 16px;
+    text-align: center;
+    color: #4b5563;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.state-error {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background-color: #fef2f2;
+}
+
+.btn-retry {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-page {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+    padding: 8px 14px;
+}
+
+.btn-page:hover:not(:disabled) {
+    background-color: #f3f4f6;
+}
+
+.page-current {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+}
+
+.confirm-dialog {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.confirm-dialog h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.125rem;
+}
+
+.confirm-dialog p {
+    margin: 0 0 20px 0;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-cancel {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+    padding: 8px 16px;
+}
+
+.btn-confirm-delete {
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 8px 16px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 500;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    z-index: 60;
+}
+
+.toast-success {
+    background-color: #16a34a;
+}
+
+.toast-error {
+    background-color: #dc2626;
+}
+
+.form-page {
+    max-width: 640px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.form-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.form-card h1 {
+    margin: 0 0 20px 0;
+    font-size: 1.375rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-error {
+    color: #dc2626;
+    font-size: 0.85rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-submit {
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 8px 18px;
 }
 
 .product-page-responsive {
@@ -96,6 +370,19 @@ td div {
 }
 
 @media (max-width: 768px) {
+    .home-title {
+        padding: 14px 16px;
+    }
+
+    .page-container {
+        padding: 16px;
+    }
+
+    .product-page {
+        background-color: transparent;
+        border: none;
+    }
+
     table {
         display: none;
     }
@@ -103,24 +390,45 @@ td div {
     .product-page-responsive {
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 12px;
     }
 
     .product-card {
-        padding: 10px 15px;
-        border: 1px solid black;
+        background-color: #ffffff;
+        padding: 14px 16px;
+        border: 1px solid #e5e7eb;
         border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
     }
 
     .product-card-item {
         display: flex;
         justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.9rem;
     }
 
-    .action {
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
+    .card-label {
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .card-value {
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .filter-select {
+        flex: 1;
+        min-width: 140px;
     }
 }
 
