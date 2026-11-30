@@ -1,6 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import ProductRow from "./ProductRow";
 
-const ProductTable = ({ products }) => {
+const ProductTable = ({ products, categoriesMap = {}, onDelete }) => {
+    const navigate = useNavigate();
+
     return (
         <div className="product-page">
             <table>
@@ -20,46 +23,88 @@ const ProductTable = ({ products }) => {
                         <ProductRow
                             key={product.id}
                             product={product}
-                        ></ProductRow>
+                            categoriesMap={categoriesMap}
+                            onDelete={onDelete}
+                        />
                     ))}
                 </tbody>
             </table>
             <div className="product-page-responsive">
-                {products.map((product) => (
-                    <div key={product.id} className="product-card">
-                        <div className="product-card-item">
-                            <div>Tên</div>
-                            <div>{product.name}</div>
-                        </div>
-                        <div className="product-card-item">
-                            <div>SKU</div>
-                            <div>{product.sku}</div>
-                        </div>
-                        <div className="product-card-item">
-                            <div>Danh mục</div>
-                            <div>{product.category}</div>
-                        </div>
-                        <div className="product-card-item">
-                            <div>Giá</div>
-                            <div>{product.price}</div>
-                        </div>
-                        <div className="product-card-item">
-                            <div>Tồn kho</div>
-                            <div>{product.stock}</div>
-                        </div>
-                        <div className="product-card-item">
-                            <div>Trạng thái</div>
-                            <div>{product.status}</div>
-                        </div>
-                        <div className="product-card-item">
-                            <div>Thao tác</div>
-                            <div className="action">
-                                <button className="btn btn-edit">Sửa</button>
-                                <button className="btn btn-delete">Xóa</button>
+                {products.map((product) => {
+                    const categoryName =
+                        categoriesMap[product.category] || product.category;
+                    return (
+                        <div key={product.id} className="product-card">
+                            <div className="product-card-item">
+                                <span className="card-label">Tên</span>
+                                <span className="card-value">{product.name}</span>
+                            </div>
+                            <div className="product-card-item">
+                                <span className="card-label">SKU</span>
+                                <span className="card-value">{product.sku}</span>
+                            </div>
+                            <div className="product-card-item">
+                                <span className="card-label">Danh mục</span>
+                                <span className="card-value">{categoryName}</span>
+                            </div>
+                            <div className="product-card-item">
+                                <span className="card-label">Giá</span>
+                                <span className="card-value">
+                                    {product.price.toLocaleString("vi-VN")} đ
+                                </span>
+                            </div>
+                            <div className="product-card-item">
+                                <span className="card-label">Tồn kho</span>
+                                <span className="card-value">
+                                    {product.stock !== 0 ? (
+                                        product.stock
+                                    ) : (
+                                        <span className="out-stock">
+                                            Hết hàng
+                                        </span>
+                                    )}
+                                </span>
+                            </div>
+                            <div className="product-card-item">
+                                <span className="card-label">Trạng thái</span>
+                                <span className="card-value">
+                                    {product.status === "active" ? (
+                                        <span className="status active">
+                                            Đang phát hành
+                                        </span>
+                                    ) : (
+                                        <span className="status inactive">
+                                            Ngừng phát hành
+                                        </span>
+                                    )}
+                                </span>
+                            </div>
+                            <div className="product-card-item">
+                                <span className="card-label">Thao tác</span>
+                                <div className="action">
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            navigate(
+                                                `/products/${product.id}/edit`
+                                            )
+                                        }
+                                        className="btn btn-edit"
+                                    >
+                                        Sửa
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => onDelete?.(product)}
+                                        className="btn btn-delete"
+                                    >
+                                        Xoá
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
         </div>
     );
